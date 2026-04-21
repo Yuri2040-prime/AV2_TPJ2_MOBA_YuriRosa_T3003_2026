@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c5yuc3di13hj3"]
+
+[ext_resource type="Script" uid="uid://b00l42cb0u3s0" path="res://projectile.gd" id="1_a85iw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a85iw"]
+albedo_color = Color(0.8, 1, 0, 1)
+metallic = 0.3
+roughness = 0.2
+emission_enabled = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_akgne"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a85iw"]
+
+[node name="Projectile" type="CharacterBody3D" unique_id=558940604]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_a85iw")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=238211815]
+material = SubResource("StandardMaterial3D_a85iw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1801064507]
+shape = SubResource("SphereShape3D_akgne")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=628073158]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=527984563]
+shape = SubResource("SphereShape3D_a85iw")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

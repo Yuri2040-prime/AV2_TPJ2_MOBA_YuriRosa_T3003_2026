@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cnkx6wjlbycc2"]
+
+[ext_resource type="Script" uid="uid://bd8pjkbdqcv0b" path="res://zombie.gd" id="1_uiaus"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roy8y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jmu02"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eseir"]
+
+[node name="Zombie" type="CharacterBody3D" unique_id=1444585747 groups=["Zombie"]]
+script = ExtResource("1_uiaus")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1316293901]
+material = SubResource("StandardMaterial3D_roy8y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1975524300]
+shape = SubResource("BoxShape3D_jmu02")
+
+[node name="Timer" type="Timer" parent="." unique_id=209959395]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1590728799]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1924278859]
+shape = SubResource("BoxShape3D_eseir")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

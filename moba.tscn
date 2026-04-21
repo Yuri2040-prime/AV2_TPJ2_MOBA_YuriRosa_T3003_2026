@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ch5h4rlht8olf"]
+
+[ext_resource type="Script" uid="uid://cnuny1ymg5khs" path="res://moba.gd" id="1_utt53"]
+[ext_resource type="PackedScene" uid="uid://bj57xcmsieysu" path="res://player.tscn" id="2_sjm7l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjm7l"]
+emission_enabled = true
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ribfj"]
+size = Vector3(0.9790039, 1, 1.0147705)
+
+[sub_resource type="Environment" id="Environment_sjm7l"]
+ambient_light_color = Color(0.0627451, 0.1882353, 0.9019608, 1)
+
+[node name="MOBA" type="Node3D" unique_id=415507328]
+script = ExtResource("1_utt53")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1321586607]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground" unique_id=1698095661]
+size = Vector3(50, 1, 51.68213)
+material = SubResource("StandardMaterial3D_sjm7l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=973602375]
+transform = Transform3D(51, 0, 0, 0, 1, 0, 0, 0, 51, 0.037353516, 0, 0)
+shape = SubResource("BoxShape3D_ribfj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2128910807]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=583169994]
+environment = SubResource("Environment_sjm7l")
+
+[node name="Player" parent="." unique_id=1103601080 instance=ExtResource("2_sjm7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9066217, 0)
